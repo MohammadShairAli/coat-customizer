@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import SuitiqueLogo from "./suitique-logo";
 import { useState, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, type Dispatch, type ReactNode, type SetStateAction } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { OrbitControls, useGLTF, useProgress, useTexture, Center } from "@react-three/drei";
@@ -1039,7 +1040,7 @@ export default function CoatCustomizer({ coats, buttons }: { coats: CustomizerOp
       {viewMode === "image" && (
         <header className="atelierHeader">
           <div className="brandLockup">
-            <span className="brandBadge">ATELIER 3D</span>
+            <SuitiqueLogo />
             <h1>Tailored to Form.</h1>
           </div>
           <p className="description">Select a signature weave below, then step into the 3D studio to customize dye and hardware.</p>

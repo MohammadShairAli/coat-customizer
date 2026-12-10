@@ -7,6 +7,10 @@ const nextConfig: NextConfig = {
     formats: ["image/avif", "image/webp"],
     minimumCacheTTL: 2592000,
   },
+  // Shop the Look moved from /look to the home page.
+  async redirects() {
+    return [{ source: "/look", destination: "/", permanent: true }];
+  },
   async headers() {
     return [
       {

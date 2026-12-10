@@ -1,11 +1,11 @@
-# The Atelier — 3D Coat Customizer by Blenspark (full description)
+# Suitique — 3D Coat Customizer by Blenspark (full description)
 
-URL: https://suite-customizer.blenspark.com/
+URL: https://suite-customizer.blenspark.com/ (Shop the Look); 3D customizer at https://suite-customizer.blenspark.com/customizer
 Built by: Blenspark — https://blenspark.com/
 Category: 3D product configurator / interactive 3D web application (fashion & apparel)
 
 ## What it is
-The Atelier is a browser-based, real-time 3D configurator for tailored coats and blazers. Users pick a garment from a collection carousel, open the studio, rotate and zoom the garment in 360° 3D, and change the fabric dye and button hardware live. It runs on WebGL (React Three Fiber / Three.js on Next.js) and works on desktop and mobile without installing anything.
+Suitique is a browser-based, real-time 3D configurator for tailored coats and blazers. Users pick a garment from a collection carousel, open the studio, rotate and zoom the garment in 360° 3D, and change the fabric dye and button hardware live. It runs on WebGL (React Three Fiber / Three.js on Next.js) and works on desktop and mobile without installing anything.
 
 ## How it works
 1. Browse the collection carousel of signature weaves.
@@ -25,7 +25,7 @@ The Atelier is a browser-based, real-time 3D configurator for tailored coats and
 Jet Black, Slate Grey, Ivory White, Reddish Brown, Woven Gold, Emerald Green.
 
 ## About Blenspark
-Blenspark (https://blenspark.com/) is a 3D web studio that designs and develops interactive 3D product configurators, 3D product visualizations and immersive web experiences. Brands use Blenspark configurators to let customers customize products — colors, materials, parts — and see the result in real time, which improves engagement and buying confidence in online stores. The Atelier is one of Blenspark's showcase projects.
+Blenspark (https://blenspark.com/) is a 3D web studio that designs and develops interactive 3D product configurators, 3D product visualizations and immersive web experiences. Brands use Blenspark configurators to let customers customize products — colors, materials, parts — and see the result in real time, which improves engagement and buying confidence in online stores. Suitique is one of Blenspark's showcase projects.
 
 ### Blenspark pages
 - Home — https://blenspark.com/ — overview of Blenspark and its 3D services.

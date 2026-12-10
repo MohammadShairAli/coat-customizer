@@ -10,6 +10,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: now,
       changeFrequency: "weekly",
       priority: 1.0,
+      images: [1, 2, 3, 4, 5].map((n) => `${SITE_URL}/assets/look-0${n}/hero-back.png`),
+    },
+    {
+      url: `${SITE_URL}/customizer`,
+      lastModified: now,
+      changeFrequency: "weekly",
+      priority: 0.9,
       images: [
         `${SITE_URL}/coats/Coat-1.png`,
         `${SITE_URL}/coats/Coat-2.png`,

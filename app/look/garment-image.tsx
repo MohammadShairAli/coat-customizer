@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useRef, type CSSProperties } from "react";
+import Image from "next/image";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 
 /**
  * Recolours a garment photo in the browser.
@@ -160,27 +161,72 @@ function paint(canvas: HTMLCanvasElement, s: Source, color: string) {
   canvas.getContext("2d")!.putImageData(out, 0, 0);
 }
 
-export default function GarmentImage({ src, color, alt = "", className = "", style }: {
+export default function GarmentImage({ src, color, alt = "", className = "", style, onPainted }: {
   src: string;
   color?: string | null;
   alt?: string;
   className?: string;
   style?: CSSProperties;
+  /** Called once the recoloured garment has been drawn. */
+  onPainted?: () => void;
 }) {
   const ref = useRef<HTMLCanvasElement | null>(null);
+  const painted = useRef(onPainted);
+  useEffect(() => {
+    painted.current = onPainted;
+  });
 
   useEffect(() => {
     let live = true;
     if (!color) return;
     loadSource(src)
       .then((s) => {
-        if (live && ref.current) paint(ref.current, s, color);
+        if (live && ref.current) {
+          paint(ref.current, s, color);
+          painted.current?.();
+        }
       })
-      .catch(() => {});
+      .catch(() => {
+        if (live) painted.current?.();
+      });
     return () => {
       live = false;
     };
   }, [src, color]);
 
   return <canvas ref={ref} role="img" aria-label={alt || undefined} className={`absolute inset-0 h-full w-full ${className}`} style={style} />;
+}
+
+/**
+ * A garment photo, optionally recoloured, with a spinner over it until the image is ready.
+ * Changing `src` or `color` shows the spinner again until the new version is drawn.
+ */
+export function GarmentPhoto({ src, color, alt = "", sizes, className = "", style }: {
+  src: string;
+  color?: string | null;
+  alt?: string;
+  sizes: string;
+  className?: string;
+  style?: CSSProperties;
+}) {
+  const key = `${src}|${color ?? ""}`;
+  const [readyKey, setReadyKey] = useState<string | null>(null);
+  const loading = readyKey !== key;
+  const done = () => setReadyKey(key);
+
+  return (
+    <>
+      {color ? (
+        <GarmentImage src={src} color={color} alt={alt} className={className} style={style} onPainted={done} />
+      ) : (
+        <Image src={src} alt={alt} fill sizes={sizes} className={className} style={style} onLoad={done} onError={done} />
+      )}
+      <span
+        aria-hidden
+        className={`pointer-events-none absolute inset-0 grid place-items-center transition-opacity duration-300 ${loading ? "opacity-100" : "opacity-0"}`}
+      >
+        <span className="h-5 w-5 animate-spin rounded-full border-2 border-[#1E1E1E]/15 border-t-[#1E1E1E]/70" />
+      </span>
+    </>
+  );
 }
