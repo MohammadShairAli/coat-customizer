@@ -24,7 +24,8 @@ Blenspark builds interactive 3D product configurators, 3D product visualization 
 - [Contact](https://blenspark.com/contact): Get in touch with Blenspark to start a 3D configurator or 3D web project.
 
 ## Key pages of this project
-- [Shop the Look](https://suite-customizer.blenspark.com/): Home page. Complete tailored looks (jacket, shirt, trousers) with per-piece colours and sizes.
+- [Shop the Look](https://suite-customizer.blenspark.com/): Home page. Complete tailored suits (jacket, shirt, trousers) with per-piece colours and sizes.
+- [Jackets](https://suite-customizer.blenspark.com/jackets), [Shirts](https://suite-customizer.blenspark.com/shirts), [Trousers](https://suite-customizer.blenspark.com/trousers): Every piece sold separately, by category, in any colour.
 - [Suitique Customizer](https://suite-customizer.blenspark.com/customizer): The live 3D coat and blazer customizer.
 - [Full details for LLMs](https://suite-customizer.blenspark.com/llms-full.txt)
 
