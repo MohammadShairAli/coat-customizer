@@ -272,6 +272,7 @@ export default function ShopTheLook() {
                   <span aria-hidden className={`absolute -bottom-1 left-1/2 h-0.5 -translate-x-1/2 rounded-full bg-[#1E1E1E] transition-all duration-300 ${li === index && selected.id === product.id ? "w-8" : "w-0"}`} />
                   <GarmentPhoto
                     src={product.image}
+                    color={colors[product.id]}
                     sizes="(min-width: 1024px) 13vw, 30vw"
                     className="hanger-sway object-contain object-top px-1 pt-1 [filter:drop-shadow(0_10px_10px_rgba(30,30,30,.12))]"
                     style={{ animationDelay: `${railIndex * -0.9}s` }}
@@ -454,12 +455,18 @@ export default function ShopTheLook() {
         .hero-back { transform: perspective(900px) rotateY(-8deg) scale(.985); }
         .hero-turn:hover .hero-front { opacity: 0; transform: perspective(900px) rotateY(8deg) scale(.985); }
         .hero-turn:hover .hero-back { opacity: 1; transform: perspective(900px) rotateY(0) scale(1); }
-        .hanger-sway { transform-origin: 50% 6%; animation: hangerSway 4.8s ease-in-out infinite; transition: filter .25s ease; }
-        button:hover > .hanger-sway { animation-duration: 1.4s; }
+        .hanger-sway { transform-origin: 50% 4%; animation: hangerSway 5.2s ease-in-out infinite; transition: filter .25s ease; will-change: transform; }
+        button:hover > .hanger-sway { animation-duration: 2.4s; }
         .cart-fly { animation: cartFly .7s cubic-bezier(.2,.75,.25,1) forwards; }
         .bag-pop { animation: bagPop .42s cubic-bezier(.2,.8,.2,1); }
         @keyframes lookIn { from { opacity: 0; transform: translateX(calc(var(--dir) * 60px)) scale(.97); } to { opacity: 1; transform: none; } }
-        @keyframes hangerSway { 0%, 100% { transform: rotate(-1.25deg) translateX(-1px); } 50% { transform: rotate(1.25deg) translateX(1px); } }
+        @keyframes hangerSway {
+          0%, 100% { transform: perspective(700px) rotateZ(-4deg) rotateX(0deg) rotateY(-6deg); }
+          25% { transform: perspective(700px) rotateZ(0deg) rotateX(9deg) rotateY(0deg); }
+          50% { transform: perspective(700px) rotateZ(4deg) rotateX(0deg) rotateY(6deg); }
+          75% { transform: perspective(700px) rotateZ(0deg) rotateX(-9deg) rotateY(0deg); }
+        }
+        @keyframes hangerSwaySoft { 0%, 100% { transform: rotateZ(-1.5deg); } 50% { transform: rotateZ(1.5deg); } }
         @keyframes cartFly {
           0% { opacity: 1; transform: translate(0, 0) scale(1) rotate(0); }
           45% { opacity: .95; transform: translate(var(--fly-mx), var(--fly-my)) scale(.72) rotate(8deg); }
@@ -467,7 +474,8 @@ export default function ShopTheLook() {
         }
         @keyframes bagPop { 0%, 100% { transform: scale(1); } 45% { transform: scale(1.38) rotate(-8deg); } 70% { transform: scale(.92) rotate(4deg); } }
         @media (prefers-reduced-motion: reduce) {
-          .hanger-sway, .cart-fly, .bag-pop { animation: none; }
+          .cart-fly, .bag-pop { animation: none; }
+          .hanger-sway, button:hover > .hanger-sway { animation: hangerSwaySoft 7s ease-in-out infinite; }
           .hero-front, .hero-back, .look-layer { transition: none; }
         }
       `}</style>
