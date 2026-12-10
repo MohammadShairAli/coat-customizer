@@ -1,24 +1,31 @@
-# The Atelier — Coat Customizer
+# The Atelier — 3D Coat Customizer by Blenspark
 
-> Interactive bespoke coat and blazer customizer at https://suite-customizer.blenspark.com/
+> The Atelier is an interactive, real-time 3D coat and blazer customizer at https://suite-customizer.blenspark.com/. It was designed and built by Blenspark (https://blenspark.com/), a studio that creates 3D product configurators and interactive 3D web experiences for brands.
 
-## Overview
-The Atelier (ATELIER 3D) allows users to browse signature tailored weaves in a collection carousel and open the studio to customize fabric dyes and hardware buttons in real time.
+## About the project
+The Atelier (ATELIER 3D) lets shoppers browse signature tailored weaves in a collection carousel, then open the studio to inspect a garment in 360° 3D and customize its fabric dye and button hardware in real time, directly in the browser (WebGL, no app install). It is a showcase of Blenspark's 3D product configurator work for fashion and apparel.
 
-## Garment Collection
+## Garment collection
 - **Camel Twill (`Coat-3`)**: Structured diagonal twill weave.
 - **Sage Corduroy (`Coat-2`)**: Textured sage corduroy tailored jacket.
 - **Charcoal Pinstripe (`Coat-1`)**: Charcoal pinstripe tailored coat.
 - **Cream Linen (`Coat-4`)**: Cream linen blazer with custom fabric dye and button color customization.
 - **Highland Check (`Coat-5`)**: Checkered tailored coat.
 
-## Hardware & Button Options
-- Jet Black
-- Slate Grey
-- Ivory White
-- Reddish Brown
-- Woven Gold
-- Emerald green
+## Button / hardware options
+Jet Black, Slate Grey, Ivory White, Reddish Brown, Woven Gold, Emerald Green.
 
-## Key Pages
-- [The Atelier Customizer](https://suite-customizer.blenspark.com/)
+## Built by Blenspark
+Blenspark builds interactive 3D product configurators, 3D product visualization and immersive web experiences that help brands let customers customize and view products in real time before buying.
+
+- [Blenspark — Home](https://blenspark.com/): Who Blenspark is and what it offers: 3D product configurators and interactive 3D web development.
+- [Our Work](https://blenspark.com/our-work): Portfolio of Blenspark projects and case studies, including 3D configurators like The Atelier.
+- [3D Product Configurator](https://blenspark.com/3d-product-configurator): Blenspark's 3D product configurator service — real-time customization of colors, materials and parts for e-commerce and product brands.
+- [Contact](https://blenspark.com/contact): Get in touch with Blenspark to start a 3D configurator or 3D web project.
+
+## Key pages of this project
+- [The Atelier Customizer](https://suite-customizer.blenspark.com/): The live 3D coat and blazer customizer.
+- [Full details for LLMs](https://suite-customizer.blenspark.com/llms-full.txt)
+
+## Optional
+- [Sitemap](https://suite-customizer.blenspark.com/sitemap.xml)

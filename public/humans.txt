@@ -1,0 +1,15 @@
+/* PROJECT */
+Name: The Atelier — 3D Coat & Blazer Customizer
+URL: https://suite-customizer.blenspark.com/
+Description: Real-time 3D configurator for tailored coats and blazers (fabric dyes, button finishes, 360° view).
+
+/* BUILT BY */
+Studio: Blenspark
+Site: https://blenspark.com/
+Our work: https://blenspark.com/our-work
+3D Product Configurator: https://blenspark.com/3d-product-configurator
+Contact: https://blenspark.com/contact
+
+/* SITE */
+Standards: HTML5, CSS3, WebGL
+Components: Next.js, React, Three.js, React Three Fiber, Drei
