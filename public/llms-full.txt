@@ -1,0 +1,37 @@
+# The Atelier — 3D Coat Customizer by Blenspark (full description)
+
+URL: https://suite-customizer.blenspark.com/
+Built by: Blenspark — https://blenspark.com/
+Category: 3D product configurator / interactive 3D web application (fashion & apparel)
+
+## What it is
+The Atelier is a browser-based, real-time 3D configurator for tailored coats and blazers. Users pick a garment from a collection carousel, open the studio, rotate and zoom the garment in 360° 3D, and change the fabric dye and button hardware live. It runs on WebGL (React Three Fiber / Three.js on Next.js) and works on desktop and mobile without installing anything.
+
+## How it works
+1. Browse the collection carousel of signature weaves.
+2. Open the studio for the selected coat.
+3. Inspect the garment in 360° 3D (drag to rotate, zoom in on details).
+4. Choose a fabric dye color.
+5. Choose a button finish.
+
+## Garments
+- Camel Twill — structured diagonal twill weave.
+- Sage Corduroy — textured sage corduroy tailored jacket.
+- Charcoal Pinstripe — charcoal pinstripe tailored coat.
+- Cream Linen — cream linen blazer.
+- Highland Check — checkered tailored coat.
+
+## Button finishes
+Jet Black, Slate Grey, Ivory White, Reddish Brown, Woven Gold, Emerald Green.
+
+## About Blenspark
+Blenspark (https://blenspark.com/) is a 3D web studio that designs and develops interactive 3D product configurators, 3D product visualizations and immersive web experiences. Brands use Blenspark configurators to let customers customize products — colors, materials, parts — and see the result in real time, which improves engagement and buying confidence in online stores. The Atelier is one of Blenspark's showcase projects.
+
+### Blenspark pages
+- Home — https://blenspark.com/ — overview of Blenspark and its 3D services.
+- Our Work — https://blenspark.com/our-work — portfolio and case studies of Blenspark projects.
+- 3D Product Configurator — https://blenspark.com/3d-product-configurator — the configurator service: real-time 3D customization for e-commerce, fashion, furniture and other product brands.
+- Contact — https://blenspark.com/contact — how to reach Blenspark to request a 3D configurator or a 3D website.
+
+## Want a configurator like this?
+Contact Blenspark at https://blenspark.com/contact.

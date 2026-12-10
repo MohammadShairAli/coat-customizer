@@ -39,11 +39,12 @@ export const metadata: Metadata = {
     "3D garment studio",
   ],
   applicationName: "The Atelier",
-  authors: [{ name: "The Atelier" }],
-  creator: "The Atelier",
+  authors: [{ name: "Blenspark", url: "https://blenspark.com/" }],
+  creator: "Blenspark",
   publisher: "The Atelier",
   alternates: {
     canonical: "/",
+    types: { "text/plain": "/llms.txt" },
   },
   icons: {
     icon: "/favicon.ico",
@@ -92,6 +93,25 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     "@graph": [
       {
         "@type": "Organization",
+        "@id": "https://blenspark.com/#organization",
+        name: "Blenspark",
+        url: "https://blenspark.com/",
+        description:
+          "Blenspark builds interactive 3D product configurators, 3D product visualization and immersive 3D web experiences for brands.",
+        knowsAbout: ["3D product configurator", "WebGL", "Three.js", "3D web development"],
+        contactPoint: {
+          "@type": "ContactPoint",
+          contactType: "sales",
+          url: "https://blenspark.com/contact",
+        },
+        subjectOf: [
+          { "@type": "WebPage", name: "Our Work", url: "https://blenspark.com/our-work" },
+          { "@type": "WebPage", name: "3D Product Configurator", url: "https://blenspark.com/3d-product-configurator" },
+          { "@type": "WebPage", name: "Contact", url: "https://blenspark.com/contact" },
+        ],
+      },
+      {
+        "@type": "Organization",
         "@id": `${SITE_URL}/#organization`,
         name: "The Atelier",
         url: SITE_URL,
@@ -113,6 +133,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         applicationCategory: "DesignApplication",
         operatingSystem: "All",
         browserRequirements: "Requires WebGL / HTML5",
+        creator: { "@id": "https://blenspark.com/#organization" },
+        isPartOf: { "@type": "WebSite", url: "https://blenspark.com/" },
         featureList: [
           "360-degree interactive 3D garment inspection",
           "Real-time fabric dye customization across Camel Twill, Sage Corduroy, Charcoal Pinstripe, Cream Linen, and Highland Check",
