@@ -3,7 +3,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
-import GarmentImage from "./garment-image";
+import { GarmentPhoto } from "./garment-image";
+import SuitiqueLogo from "../suitique-logo";
 import { LOOKS, SIZES, euro, type Product, type Size } from "./looks";
 
 type CartLine = {
@@ -27,6 +28,9 @@ const Icon = {
 };
 
 
+// The page opens on this look, with its first piece (the Camel Twill Jacket) selected.
+const DEFAULT_LOOK_INDEX = Math.max(0, LOOKS.findIndex((l) => l.id === "look-03"));
+
 const GARMENT_COLORS = ["#1f2a44", "#2b2d31", "#4a5a3f", "#6e4a36", "#8c7a63", "#7b2d35", "#e9e4da", "#a9bcd0"];
 
 function Svg({ d, className = "h-5 w-5" }: { d: React.ReactNode; className?: string }) {
@@ -43,7 +47,7 @@ function Badge({ n }: { n: number }) {
 }
 
 export default function ShopTheLook() {
-  const [index, setIndex] = useState(0);
+  const [index, setIndex] = useState(DEFAULT_LOOK_INDEX);
   const [dir, setDir] = useState(1);
   const [sizes, setSizes] = useState<Record<string, Size>>({});
   const [cart, setCart] = useState<CartLine[]>([]);
@@ -73,6 +77,8 @@ export default function ShopTheLook() {
   const subtotal = cart.reduce((s, l) => s + l.qty * l.product.price, 0);
   const sizeOf = (p: Product): Size => sizes[p.id] ?? "M";
   const selected = look.products.find((p) => p.id === selectedId) ?? look.products[0];
+  // The detail panel stays mounted across selections: only its values and image change.
+  const p = selected;
 
   const go = (step: number) => {
     setDir(step);
@@ -169,7 +175,7 @@ export default function ShopTheLook() {
     <div className="flex h-dvh flex-col overflow-hidden bg-[#F7F5F0] font-[family-name:var(--font-geist-sans)] text-[#1E1E1E]">
       {/* Nav */}
       <header className="relative z-30 flex h-20 shrink-0 items-center justify-between border-b border-[#E5E2DC] bg-[#F7F5F0]/90 px-6 backdrop-blur md:px-10">
-        <Link href="/look" className="text-lg font-medium tracking-tight md:text-xl">Tailored to Form</Link>
+        <Link href="/" aria-label="Suitique — Shop the Look" className="text-base md:text-lg"><SuitiqueLogo /></Link>
         <nav className="flex items-center gap-5">
           <button aria-label="Search" onClick={() => setSearchOpen((v) => !v)} className="hover:opacity-60"><Svg d={Icon.search} /></button>
           <button aria-label="Wishlist" className="relative hover:opacity-60"><Svg d={Icon.heart} /><Badge n={wish.size} /></button>
@@ -264,23 +270,12 @@ export default function ShopTheLook() {
                   className={`group relative rounded-sm outline-none transition-opacity duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1E1E1E]`}
                 >
                   <span aria-hidden className={`absolute -bottom-1 left-1/2 h-0.5 -translate-x-1/2 rounded-full bg-[#1E1E1E] transition-all duration-300 ${li === index && selected.id === product.id ? "w-8" : "w-0"}`} />
-                  {colors[product.id] ? (
-                    <GarmentImage
-                      src={product.image}
-                      color={colors[product.id]}
-                      className="hanger-sway object-contain object-top px-1 pt-1 [filter:drop-shadow(0_10px_10px_rgba(30,30,30,.12))]"
-                      style={{ animationDelay: `${railIndex * -0.9}s` }}
-                    />
-                  ) : (
-                    <Image
-                      src={product.image}
-                      alt=""
-                      fill
-                      sizes="(min-width: 1024px) 13vw, 30vw"
-                      className="hanger-sway object-contain object-top px-1 pt-1 [filter:drop-shadow(0_10px_10px_rgba(30,30,30,.12))]"
-                      style={{ animationDelay: `${railIndex * -0.9}s` }}
-                    />
-                  )}
+                  <GarmentPhoto
+                    src={product.image}
+                    sizes="(min-width: 1024px) 13vw, 30vw"
+                    className="hanger-sway object-contain object-top px-1 pt-1 [filter:drop-shadow(0_10px_10px_rgba(30,30,30,.12))]"
+                    style={{ animationDelay: `${railIndex * -0.9}s` }}
+                  />
                 </button>
               ))}
             </div>
@@ -288,67 +283,61 @@ export default function ShopTheLook() {
           </div>
 
           <div className="min-h-0 flex-1 px-6 md:px-10">
-            {[selected].map((p) => (
-              <div key={p.id} className="look-fade flex gap-5 py-6">
-                <div className="relative h-40 w-28 shrink-0 overflow-hidden rounded-sm bg-[#EFECE6]">
-                  {colors[p.id] ? (
-                    <GarmentImage src={p.image} color={colors[p.id]} alt={p.name} className="object-contain p-1.5" />
-                  ) : (
-                    <Image src={p.image} alt={p.name} fill sizes="96px" className="object-contain p-1.5" />
-                  )}
+            <div className="flex gap-5 py-6">
+              <div className="relative h-40 w-28 shrink-0 overflow-hidden rounded-sm bg-[#EFECE6]">
+                <GarmentPhoto src={p.image} color={colors[p.id]} alt={p.name} sizes="112px" className="object-contain p-1.5" />
+              </div>
+              <div className="flex min-w-0 flex-1 flex-col">
+                <div className="flex items-start justify-between gap-3">
+                  <div>
+                    <h2 className="text-sm font-medium">{p.name}</h2>
+                    <p className="mt-0.5 text-xs text-[#8a8680]">{p.note}</p>
+                  </div>
+                  <button aria-label={wish.has(p.id) ? "Remove from wishlist" : "Add to wishlist"} onClick={() => toggleWish(p.id)} className={wish.has(p.id) ? "text-[#b85d3b]" : "text-[#8a8680] hover:text-[#1E1E1E]"}>
+                    <svg viewBox="0 0 24 24" className="h-4 w-4" fill={wish.has(p.id) ? "currentColor" : "none"} stroke="currentColor" strokeWidth={1.5}>{Icon.heart}</svg>
+                  </button>
                 </div>
-                <div className="flex min-w-0 flex-1 flex-col">
-                  <div className="flex items-start justify-between gap-3">
-                    <div>
-                      <h2 className="text-sm font-medium">{p.name}</h2>
-                      <p className="mt-0.5 text-xs text-[#8a8680]">{p.note}</p>
-                    </div>
-                    <button aria-label={wish.has(p.id) ? "Remove from wishlist" : "Add to wishlist"} onClick={() => toggleWish(p.id)} className={wish.has(p.id) ? "text-[#b85d3b]" : "text-[#8a8680] hover:text-[#1E1E1E]"}>
-                      <svg viewBox="0 0 24 24" className="h-4 w-4" fill={wish.has(p.id) ? "currentColor" : "none"} stroke="currentColor" strokeWidth={1.5}>{Icon.heart}</svg>
-                    </button>
+                <p className="mt-2 text-sm">{euro(p.price)}</p>
+                <fieldset className="mt-3">
+                  <legend className="mb-1.5 text-[9px] uppercase tracking-[0.18em] text-[#77736c]">Colour</legend>
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    {GARMENT_COLORS.map((color) => (
+                      <button
+                        key={color}
+                        type="button"
+                        aria-label={`${p.name} in ${color}`}
+                        aria-pressed={colors[p.id] === color}
+                        onClick={() => setColor(p.id, color)}
+                        className={`h-5 w-5 rounded-full border transition hover:scale-110 ${colors[p.id] === color ? "border-[#1E1E1E] ring-1 ring-[#1E1E1E] ring-offset-2 ring-offset-[#F7F5F0]" : "border-black/15"}`}
+                        style={{ backgroundColor: color }}
+                      />
+                    ))}
+                    <label className="relative h-5 w-5 cursor-pointer overflow-hidden rounded-full border border-black/20 bg-[conic-gradient(red,yellow,lime,aqua,blue,magenta,red)]" aria-label={`Custom colour for ${p.name}`}>
+                      <input
+                        type="color"
+                        value={colors[p.id] ?? "#808080"}
+                        onChange={(event) => setColor(p.id, event.target.value)}
+                        className="absolute inset-0 cursor-pointer opacity-0"
+                      />
+                    </label>
+                    {colors[p.id] && (
+                      <button type="button" onClick={() => setColor(p.id, null)} className="ml-1 text-[9px] uppercase tracking-[0.12em] text-[#77736c] underline underline-offset-2">Original</button>
+                    )}
                   </div>
-                  <p className="mt-2 text-sm">{euro(p.price)}</p>
-                  <fieldset className="mt-3">
-                    <legend className="mb-1.5 text-[9px] uppercase tracking-[0.18em] text-[#77736c]">Colour</legend>
-                    <div className="flex flex-wrap items-center gap-1.5">
-                      {GARMENT_COLORS.map((color) => (
-                        <button
-                          key={color}
-                          type="button"
-                          aria-label={`${p.name} in ${color}`}
-                          aria-pressed={colors[p.id] === color}
-                          onClick={() => setColor(p.id, color)}
-                          className={`h-5 w-5 rounded-full border transition hover:scale-110 ${colors[p.id] === color ? "border-[#1E1E1E] ring-1 ring-[#1E1E1E] ring-offset-2 ring-offset-[#F7F5F0]" : "border-black/15"}`}
-                          style={{ backgroundColor: color }}
-                        />
-                      ))}
-                      <label className="relative h-5 w-5 cursor-pointer overflow-hidden rounded-full border border-black/20 bg-[conic-gradient(red,yellow,lime,aqua,blue,magenta,red)]" aria-label={`Custom colour for ${p.name}`}>
-                        <input
-                          type="color"
-                          value={colors[p.id] ?? "#808080"}
-                          onChange={(event) => setColor(p.id, event.target.value)}
-                          className="absolute inset-0 cursor-pointer opacity-0"
-                        />
-                      </label>
-                      {colors[p.id] && (
-                        <button type="button" onClick={() => setColor(p.id, null)} className="ml-1 text-[9px] uppercase tracking-[0.12em] text-[#77736c] underline underline-offset-2">Original</button>
-                      )}
-                    </div>
-                  </fieldset>
-                  <div className="mt-auto flex items-center gap-2 pt-3">
-                    <div className="flex gap-1" role="radiogroup" aria-label="Size">
-                      {SIZES.map((s) => (
-                        <button key={s} role="radio" aria-checked={sizeOf(p) === s} onClick={() => setSizes((m) => ({ ...m, [p.id]: s }))}
-                          className={`h-7 min-w-8 border px-1.5 text-[11px] transition ${sizeOf(p) === s ? "border-[#1E1E1E] bg-[#1E1E1E] text-white" : "border-[#E5E2DC] hover:border-[#1E1E1E]"}`}>
-                          {s}
-                        </button>
-                      ))}
-                    </div>
-                    <button onClick={(event) => add([p], event.currentTarget.getBoundingClientRect())} className="ml-auto h-7 flex-1 bg-[#1E1E1E] text-[11px] uppercase tracking-[0.2em] text-white transition hover:bg-black active:scale-[.98]">Add</button>
+                </fieldset>
+                <div className="mt-auto flex items-center gap-2 pt-3">
+                  <div className="flex gap-1" role="radiogroup" aria-label="Size">
+                    {SIZES.map((s) => (
+                      <button key={s} role="radio" aria-checked={sizeOf(p) === s} onClick={() => setSizes((m) => ({ ...m, [p.id]: s }))}
+                        className={`h-7 min-w-8 border px-1.5 text-[11px] transition ${sizeOf(p) === s ? "border-[#1E1E1E] bg-[#1E1E1E] text-white" : "border-[#E5E2DC] hover:border-[#1E1E1E]"}`}>
+                        {s}
+                      </button>
+                    ))}
                   </div>
+                  <button onClick={(event) => add([p], event.currentTarget.getBoundingClientRect())} className="ml-auto h-7 flex-1 bg-[#1E1E1E] text-[11px] uppercase tracking-[0.2em] text-white transition hover:bg-black active:scale-[.98]">Add</button>
                 </div>
               </div>
-            ))}
+            </div>
           </div>
 
           <div className="sticky bottom-0 bg-[#F7F5F0] px-6 py-5 md:px-10">
@@ -415,11 +404,7 @@ export default function ShopTheLook() {
           {cart.map((l) => (
             <li key={l.key} className="flex gap-4 py-5">
               <div className="relative h-24 w-18 shrink-0 bg-[#EFECE6]">
-                {l.color ? (
-                  <GarmentImage src={l.product.image} color={l.color} className="object-contain p-1" />
-                ) : (
-                  <Image src={l.product.image} alt="" fill sizes="72px" className="object-contain p-1" />
-                )}
+                <GarmentPhoto src={l.product.image} color={l.color} sizes="72px" className="object-contain p-1" />
               </div>
               <div className="flex flex-1 flex-col">
                 <div className="flex justify-between gap-2 text-sm"><span>{l.product.name}</span><span>{euro(l.product.price * l.qty)}</span></div>
@@ -458,14 +443,13 @@ export default function ShopTheLook() {
             <li key={l.id}><button onClick={() => { setDir(i >= index ? 1 : -1); setIndex(i); setMenuOpen(false); }} className={i === index ? "underline underline-offset-4" : "hover:opacity-60"}>{l.name}</button></li>
           ))}
         </ul>
-        <Link href="/" className="mt-10 block text-sm text-[#8a8680] hover:text-[#1E1E1E]">3D Customizer →</Link>
+        <Link href="/customizer" className="mt-10 block text-sm text-[#8a8680] hover:text-[#1E1E1E]">3D Customizer →</Link>
       </aside>
 
       <style>{`
         .look-enter { animation: lookIn .55s cubic-bezier(.2,.7,.2,1); }
         .look-layer { opacity: 0; pointer-events: none; transform: translateX(calc(var(--dir, 1) * 40px)) scale(.98); transition: opacity .6s ease, transform .7s cubic-bezier(.2,.7,.2,1); }
         .look-layer.is-active { opacity: 1; pointer-events: auto; transform: none; }
-        .look-fade { animation: fadeIn .45s ease; }
         .hero-front, .hero-back { transition: opacity .5s ease, transform .75s cubic-bezier(.2,.7,.2,1); }
         .hero-back { transform: perspective(900px) rotateY(-8deg) scale(.985); }
         .hero-turn:hover .hero-front { opacity: 0; transform: perspective(900px) rotateY(8deg) scale(.985); }
@@ -475,7 +459,6 @@ export default function ShopTheLook() {
         .cart-fly { animation: cartFly .7s cubic-bezier(.2,.75,.25,1) forwards; }
         .bag-pop { animation: bagPop .42s cubic-bezier(.2,.8,.2,1); }
         @keyframes lookIn { from { opacity: 0; transform: translateX(calc(var(--dir) * 60px)) scale(.97); } to { opacity: 1; transform: none; } }
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
         @keyframes hangerSway { 0%, 100% { transform: rotate(-1.25deg) translateX(-1px); } 50% { transform: rotate(1.25deg) translateX(1px); } }
         @keyframes cartFly {
           0% { opacity: 1; transform: translate(0, 0) scale(1) rotate(0); }

@@ -1,5 +1,5 @@
 /* PROJECT */
-Name: The Atelier — 3D Coat & Blazer Customizer
+Name: Suitique — 3D Coat & Blazer Customizer
 URL: https://suite-customizer.blenspark.com/
 Description: Real-time 3D configurator for tailored coats and blazers (fabric dyes, button finishes, 360° view).
 

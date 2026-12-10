@@ -3,7 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
 const SITE_URL = "https://suite-customizer.blenspark.com";
-const SITE_NAME = "The Atelier | 3D Coat Customizer";
+const SITE_NAME = "Suitique | 3D Coat Customizer";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -24,8 +24,8 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "The Atelier | Bespoke 3D Coat & Blazer Customizer",
-    template: "%s | The Atelier",
+    default: "Suitique | Bespoke 3D Coat & Blazer Customizer",
+    template: "%s | Suitique",
   },
   description:
     "Customize tailored coats and blazers in real-time 3D. Explore Camel Twill, Sage Corduroy, Charcoal Pinstripe, Cream Linen, and Highland Check with bespoke fabric dyes and button finishes.",
@@ -38,24 +38,19 @@ export const metadata: Metadata = {
     "tartan sport coat",
     "3D garment studio",
   ],
-  applicationName: "The Atelier",
+  applicationName: "Suitique",
   authors: [{ name: "Blenspark", url: "https://blenspark.com/" }],
   creator: "Blenspark",
-  publisher: "The Atelier",
+  publisher: "Suitique",
   alternates: {
     canonical: "/",
     types: { "text/plain": "/llms.txt" },
-  },
-  icons: {
-    icon: "/favicon.ico",
-    shortcut: "/favicon.ico",
-    apple: "/favicon.ico",
   },
   openGraph: {
     type: "website",
     url: SITE_URL,
     siteName: SITE_NAME,
-    title: "The Atelier | Bespoke 3D Coat & Blazer Customizer",
+    title: "Suitique | Bespoke 3D Coat & Blazer Customizer",
     description:
       "Select a signature weave, preview in 360° 3D, and customize fabric dye and button hardware in real time.",
     images: [
@@ -63,13 +58,13 @@ export const metadata: Metadata = {
         url: "/coats/Coat-4.jpg",
         width: 1200,
         height: 1500,
-        alt: "The Atelier — Bespoke 3D Coat & Blazer Customizer",
+        alt: "Suitique — Bespoke 3D Coat & Blazer Customizer",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "The Atelier | Bespoke 3D Coat & Blazer Customizer",
+    title: "Suitique | Bespoke 3D Coat & Blazer Customizer",
     description:
       "Customize tailored coats and blazers in real-time 3D with bespoke dyes and button finishes.",
     images: ["/coats/Coat-4.jpg"],
@@ -113,7 +108,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       {
         "@type": "Organization",
         "@id": `${SITE_URL}/#organization`,
-        name: "The Atelier",
+        name: "Suitique",
         url: SITE_URL,
         description:
           "Bespoke 3D tailoring studio for customizing tailored coats, blazers, fabric dyes, and button hardware finishes.",
@@ -128,7 +123,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       {
         "@type": "WebApplication",
         "@id": `${SITE_URL}/#configurator`,
-        name: "The Atelier 3D Coat Customizer",
+        name: "Suitique 3D Coat Customizer",
         url: SITE_URL,
         applicationCategory: "DesignApplication",
         operatingSystem: "All",

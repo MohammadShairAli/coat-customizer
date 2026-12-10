@@ -3,7 +3,7 @@ import type { MetadataRoute } from "next";
 const SITE_URL = "https://suite-customizer.blenspark.com";
 
 // Served at /robots.txt
-// Project: The Atelier — 3D coat & blazer customizer, built by Blenspark (https://blenspark.com/)
+// Project: Suitique — 3D coat & blazer customizer, built by Blenspark (https://blenspark.com/)
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: [
