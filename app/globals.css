@@ -1222,3 +1222,6 @@ legend {
     right: 12px;
   }
 }
+/* Themed thumb for the custom-colour hue slider */
+.hue-range::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; height: 16px; width: 16px; border-radius: 9999px; background: #F7F5F0; border: 1.5px solid #1E1E1E; box-shadow: 0 2px 6px rgba(30,30,30,.25); cursor: pointer; }
+.hue-range::-moz-range-thumb { height: 16px; width: 16px; border-radius: 9999px; background: #F7F5F0; border: 1.5px solid #1E1E1E; box-shadow: 0 2px 6px rgba(30,30,30,.25); cursor: pointer; }

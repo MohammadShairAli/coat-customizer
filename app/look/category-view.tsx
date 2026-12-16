@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { categoryBySlug } from "./categories";
 import ColorPicker from "./color-picker";
 import { GarmentPhoto } from "./garment-image";
@@ -39,12 +39,7 @@ export default function CategoryView({ slug }: { slug: string }) {
 
         <div className="mt-8 flex items-center justify-between border-y border-[#E5E2DC] py-3 text-xs">
           <span className="uppercase tracking-[0.18em] text-[#77736c]">{items.length} pieces</span>
-          <label className="flex items-center gap-2 uppercase tracking-[0.18em] text-[#77736c]">
-            Sort
-            <select value={sort} onChange={(e) => setSort(e.target.value as SortKey)} className="cursor-pointer border-0 bg-transparent text-xs normal-case tracking-normal text-[#1E1E1E] outline-none">
-              {Object.entries(SORTS).map(([key, { label }]) => <option key={key} value={key}>{label}</option>)}
-            </select>
-          </label>
+          <SortMenu value={sort} onChange={setSort} />
         </div>
 
         <ul className="mt-8 grid grid-cols-2 gap-x-4 gap-y-10 md:grid-cols-3 md:gap-x-6 xl:grid-cols-4">
@@ -119,5 +114,78 @@ function ProductCard({ item: { product, look, lookIndex } }: { item: CatalogItem
         Complete the look →
       </button>
     </li>
+  );
+}
+
+/** Themed sort dropdown: a listbox in place of the browser's native select. */
+function SortMenu({ value, onChange }: { value: SortKey; onChange: (key: SortKey) => void }) {
+  const [open, setOpen] = useState(false);
+  const keys = Object.keys(SORTS) as SortKey[];
+  const [active, setActive] = useState(keys.indexOf(value));
+  const root = useRef<HTMLDivElement>(null);
+  const button = useRef<HTMLButtonElement>(null);
+  const list = useRef<HTMLUListElement>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    list.current?.focus();
+    const onDown = (e: PointerEvent) => { if (!root.current?.contains(e.target as Node)) setOpen(false); };
+    document.addEventListener("pointerdown", onDown);
+    return () => document.removeEventListener("pointerdown", onDown);
+  }, [open]);
+
+  const choose = (key: SortKey) => { onChange(key); setOpen(false); button.current?.focus(); };
+  const openMenu = () => { setActive(keys.indexOf(value)); setOpen(true); };
+
+  const onListKey = (e: React.KeyboardEvent) => {
+    if (e.key === "ArrowDown") { e.preventDefault(); setActive((i) => (i + 1) % keys.length); }
+    else if (e.key === "ArrowUp") { e.preventDefault(); setActive((i) => (i - 1 + keys.length) % keys.length); }
+    else if (e.key === "Home") { e.preventDefault(); setActive(0); }
+    else if (e.key === "End") { e.preventDefault(); setActive(keys.length - 1); }
+    else if (e.key === "Enter" || e.key === " ") { e.preventDefault(); choose(keys[active]); }
+    else if (e.key === "Escape" || e.key === "Tab") { setOpen(false); if (e.key === "Escape") button.current?.focus(); }
+  };
+
+  return (
+    <div ref={root} className="relative flex items-center gap-2">
+      <span id="sort-label" className="uppercase tracking-[0.18em] text-[#77736c]">Sort</span>
+      <button
+        ref={button}
+        type="button"
+        aria-haspopup="listbox"
+        aria-expanded={open}
+        aria-labelledby="sort-label sort-value"
+        onClick={() => (open ? setOpen(false) : openMenu())}
+        onKeyDown={(e) => { if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); openMenu(); } }}
+        className={`flex h-8 items-center gap-2 border px-3 text-xs text-[#1E1E1E] transition ${open ? "border-[#1E1E1E] bg-white" : "border-[#E5E2DC] bg-white/60 hover:border-[#1E1E1E]"}`}
+      >
+        <span id="sort-value">{SORTS[value].label}</span>
+        <svg viewBox="0 0 24 24" className={`h-3.5 w-3.5 transition-transform duration-200 ${open ? "rotate-180" : ""}`} fill="none" stroke="currentColor" strokeWidth={1.5} aria-hidden><path d="m6 9 6 6 6-6" /></svg>
+      </button>
+      <ul
+        ref={list}
+        role="listbox"
+        tabIndex={-1}
+        aria-labelledby="sort-label"
+        aria-activedescendant={open ? `sort-${keys[active]}` : undefined}
+        onKeyDown={onListKey}
+        className={`absolute right-0 top-full z-30 mt-2 min-w-52 origin-top-right border border-[#E5E2DC] bg-[#F7F5F0] py-1.5 shadow-[0_18px_40px_-12px_rgba(30,30,30,.25)] outline-none transition duration-200 ${open ? "visible scale-100 opacity-100" : "invisible scale-95 opacity-0"}`}
+      >
+        {keys.map((key, i) => (
+          <li
+            key={key}
+            id={`sort-${key}`}
+            role="option"
+            aria-selected={key === value}
+            onPointerEnter={() => setActive(i)}
+            onClick={() => choose(key)}
+            className={`flex cursor-pointer items-center justify-between gap-6 px-4 py-2.5 text-xs transition-colors ${i === active ? "bg-[#EFECE6]" : ""} ${key === value ? "font-medium text-[#1E1E1E]" : "text-[#6b6862]"}`}
+          >
+            {SORTS[key].label}
+            {key === value && <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth={1.75} aria-hidden><path d="m5 12 5 5 9-10" /></svg>}
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }
